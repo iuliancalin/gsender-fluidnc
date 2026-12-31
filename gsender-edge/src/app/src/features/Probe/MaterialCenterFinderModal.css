@@ -223,6 +223,7 @@
 
 /* Inward Animated Probe Arrows (approaching from outside to edges) */
 .material-inward-arrow {
+  --arrow-bounce: 1;
   position: absolute;
   color: #38bdf8;
   display: flex;
@@ -235,8 +236,8 @@
 }
 
 .material-inward-arrow.inactive {
+  --arrow-bounce: 0;
   opacity: 0.18;
-  animation: none !important;
   filter: none;
 }
 
@@ -269,23 +270,23 @@
 }
 
 @keyframes matArrowInwardTop {
-  0% { transform: translateX(-50%) translateY(0px) scale(1); filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.6)); }
-  100% { transform: translateX(-50%) translateY(3px) scale(1.15); filter: drop-shadow(0 0 10px #38bdf8); }
+  0% { transform: translateX(-50%) translateY(0px) scale(1); }
+  100% { transform: translateX(-50%) translateY(calc(3px * var(--arrow-bounce))) scale(calc(1 + 0.15 * var(--arrow-bounce))); }
 }
 
 @keyframes matArrowInwardBottom {
-  0% { transform: translateX(-50%) translateY(0px) scale(1); filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.6)); }
-  100% { transform: translateX(-50%) translateY(-3px) scale(1.15); filter: drop-shadow(0 0 10px #38bdf8); }
+  0% { transform: translateX(-50%) translateY(0px) scale(1); }
+  100% { transform: translateX(-50%) translateY(calc(-3px * var(--arrow-bounce))) scale(calc(1 + 0.15 * var(--arrow-bounce))); }
 }
 
 @keyframes matArrowInwardLeft {
-  0% { transform: translateY(-50%) translateX(0px) scale(1); filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.6)); }
-  100% { transform: translateY(-50%) translateX(3px) scale(1.15); filter: drop-shadow(0 0 10px #38bdf8); }
+  0% { transform: translateY(-50%) translateX(0px) scale(1); }
+  100% { transform: translateY(-50%) translateX(calc(3px * var(--arrow-bounce))) scale(calc(1 + 0.15 * var(--arrow-bounce))); }
 }
 
 @keyframes matArrowInwardRight {
-  0% { transform: translateY(-50%) translateX(0px) scale(1); filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.6)); }
-  100% { transform: translateY(-50%) translateX(-3px) scale(1.15); filter: drop-shadow(0 0 10px #38bdf8); }
+  0% { transform: translateY(-50%) translateX(0px) scale(1); }
+  100% { transform: translateY(-50%) translateX(calc(-3px * var(--arrow-bounce))) scale(calc(1 + 0.15 * var(--arrow-bounce))); }
 }
 
 .material-center-finder-arrow-label {
