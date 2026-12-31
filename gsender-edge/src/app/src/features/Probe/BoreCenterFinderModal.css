@@ -174,8 +174,16 @@
 
 .bore-center-finder-body {
   display: flex;
-  padding: 24px;
-  gap: 28px;
+  padding: 16px 20px;
+  gap: 20px;
+}
+
+.bore-center-finder-left-col {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
 }
 
 .bore-center-finder-diagram {
@@ -187,8 +195,16 @@
   justify-content: center;
   align-items: center;
   position: relative;
-  min-height: 440px;
+  min-height: 290px;
   overflow: hidden;
+}
+
+.bore-center-finder-diagram.mode-boss {
+  min-height: 332px;
+}
+
+.bore-center-finder-behavior-card {
+  flex: 0 0 auto;
 }
 
 .bore-center-finder-diagram-line-h,
@@ -304,7 +320,7 @@
   background: radial-gradient(circle, #080e1a 0%, #030712 100%);
   border-radius: 50%;
   position: absolute;
-  top: 40%;
+  top: 46%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 2;
@@ -325,14 +341,14 @@
 }
 
 .boss-outside-arrow.top {
-  top: calc(40% - 92px);
+  top: calc(46% - 92px);
   left: 50%;
   transform: translateX(-50%);
   animation: bossArrowInwardTop 1.4s infinite alternate ease-in-out;
 }
 
 .boss-outside-arrow.bottom {
-  top: calc(40% + 72px);
+  top: calc(46% + 72px);
   left: 50%;
   transform: translateX(-50%);
   animation: bossArrowInwardBottom 1.4s infinite alternate ease-in-out;
@@ -340,14 +356,14 @@
 
 .boss-outside-arrow.left {
   left: calc(50% - 92px);
-  top: 40%;
+  top: 46%;
   transform: translateY(-50%);
   animation: bossArrowInwardLeft 1.4s infinite alternate ease-in-out;
 }
 
 .boss-outside-arrow.right {
   right: calc(50% - 92px);
-  top: 40%;
+  top: 46%;
   transform: translateY(-50%);
   animation: bossArrowInwardRight 1.4s infinite alternate ease-in-out;
 }
@@ -375,7 +391,7 @@
 /* Boss Mode Starting Point Indicator in open air (-Y front) */
 .bore-center-finder-boss-start-point {
   position: absolute;
-  top: calc(40% + 198px);
+  top: calc(46% + 150px);
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 5;
@@ -521,14 +537,14 @@
 
 /* Bore Diagram Specific Layer Adjustments */
 .bore-center-diagram-layer.bore-layer .bore-center-finder-arrow-label.top {
-  top: calc(50% - 165px);
+  top: calc(50% - 114px);
   bottom: auto;
   left: 50%;
   transform: translate(-50%, -50%);
 }
 
 .bore-center-diagram-layer.bore-layer .bore-center-finder-arrow-label.bottom {
-  top: calc(50% + 165px);
+  top: calc(50% + 114px);
   bottom: auto;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -562,60 +578,56 @@
 
 /* Boss Diagram Specific Layer Adjustments */
 .bore-center-diagram-layer.boss-layer .bore-center-finder-arrow-label.top {
-  top: calc(40% - 165px);
+  top: calc(46% - 118px);
   bottom: auto;
   left: 50%;
   transform: translate(-50%, -50%);
 }
 
 .bore-center-diagram-layer.boss-layer .bore-center-finder-arrow-label.bottom {
-  top: calc(40% + 165px);
+  top: calc(46% + 118px);
   bottom: auto;
   left: 50%;
   transform: translate(-50%, -50%);
 }
 
 .bore-center-diagram-layer.boss-layer .bore-center-finder-arrow-label.left {
-  top: 40%;
+  top: 46%;
   bottom: auto;
   left: 4%;
   transform: translateY(-50%);
 }
 
 .bore-center-diagram-layer.boss-layer .bore-center-finder-arrow-label.right {
-  top: 40%;
+  top: 46%;
   bottom: auto;
   right: 4%;
   transform: translateY(-50%);
 }
 
 .bore-center-finder-diagram.mode-boss .bore-center-finder-diagram-line-h {
-  top: 40%;
+  top: 46%;
   left: 33%;
   right: 33%;
 }
 
 .bore-center-finder-diagram.mode-boss .bore-center-finder-diagram-line-v {
-  top: calc(40% - 70px);
+  top: calc(46% - 70px);
   bottom: auto;
   height: 140px;
 }
 
-/* Boss Z-Lift Bottom Bar inside diagram */
+/* Boss Z-Lift Top Card above diagram */
 .bore-center-boss-zlift-bar {
-  position: absolute;
-  bottom: 8px;
-  left: 10px;
-  right: 10px;
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 5px;
-  padding: 7px 12px;
-  background: rgba(15, 23, 42, 0.95);
-  border: 1px solid #1e293b;
+  padding: 8px 12px;
+  background: #141418;
+  border: 1px solid #272730;
   border-radius: 8px;
-  z-index: 10;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  flex: 0 0 auto;
   animation: boreCenterFadeIn 0.25s ease;
 }
 

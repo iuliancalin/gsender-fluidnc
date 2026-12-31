@@ -450,86 +450,96 @@ ${xProbeBlock}${yProbeBlock}
                     </div>
 
                     <div className="material-center-finder-body">
-                        <div className="material-center-finder-diagram">
-                            {/* Top Mode Selector: Probe XY / Probe X / Probe Y */}
-                            <div
-                                className="material-center-finder-mode-selector"
-                                role="group"
-                                aria-label="Probe Axis Mode"
-                                style={
-                                    {
-                                        '--mode-index':
-                                            probeMode === 'XY'
-                                                ? 0
-                                                : probeMode === 'X'
-                                                ? 1
-                                                : 2,
-                                    } as React.CSSProperties
-                                }
-                            >
-                                <div className="material-center-finder-mode-slider" aria-hidden="true" />
-                                {(['XY', 'X', 'Y'] as const).map((mode) => (
-                                    <button
-                                        key={mode}
-                                        type="button"
-                                        disabled={isRunning}
-                                        onClick={() => setProbeMode(mode)}
-                                        className={`material-center-finder-mode-btn ${probeMode === mode ? 'active' : ''}`}
-                                    >
-                                        Probe {mode}
-                                    </button>
-                                ))}
+                        <div className="material-center-finder-left-col">
+                            <div className="material-center-finder-diagram">
+                                {/* Top Mode Selector: Probe XY / Probe X / Probe Y */}
+                                <div
+                                    className="material-center-finder-mode-selector"
+                                    role="group"
+                                    aria-label="Probe Axis Mode"
+                                    style={
+                                        {
+                                            '--mode-index':
+                                                probeMode === 'XY'
+                                                    ? 0
+                                                    : probeMode === 'X'
+                                                    ? 1
+                                                    : 2,
+                                        } as React.CSSProperties
+                                    }
+                                >
+                                    <div className="material-center-finder-mode-slider" aria-hidden="true" />
+                                    {(['XY', 'X', 'Y'] as const).map((mode) => (
+                                        <button
+                                            key={mode}
+                                            type="button"
+                                            disabled={isRunning}
+                                            onClick={() => setProbeMode(mode)}
+                                            className={`material-center-finder-mode-btn ${probeMode === mode ? 'active' : ''}`}
+                                        >
+                                            Probe {mode}
+                                        </button>
+                                    ))}
+                                </div>
+
+                                <div className="material-center-finder-material-block" />
+                                <div className="material-center-finder-target-ring" />
+                                <div className="material-center-finder-target-dot" />
+
+                                {/* Inward Animated Probe Arrows (Exact match to Edge & Corner finder) */}
+                                <div className={`material-inward-arrow top ${!probeY ? 'inactive' : ''}`}>
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19" />
+                                        <polyline points="19 12 12 19 5 12" />
+                                    </svg>
+                                </div>
+                                <div className={`material-inward-arrow bottom ${!probeY ? 'inactive' : ''}`}>
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <line x1="12" y1="19" x2="12" y2="5" />
+                                        <polyline points="5 12 12 5 19 12" />
+                                    </svg>
+                                </div>
+                                <div className={`material-inward-arrow left ${!probeX ? 'inactive' : ''}`}>
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12" />
+                                        <polyline points="12 5 19 12 12 19" />
+                                    </svg>
+                                </div>
+                                <div className={`material-inward-arrow right ${!probeX ? 'inactive' : ''}`}>
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <line x1="19" y1="12" x2="5" y2="12" />
+                                        <polyline points="12 19 5 12 12 5" />
+                                    </svg>
+                                </div>
+
+                                {/* Outer Labels */}
+                                <div className={`material-center-finder-arrow-label top ${!probeY ? 'inactive' : ''}`}>
+                                    <div className="material-center-finder-arrow-dot" />
+                                    <span className="material-center-finder-arrow-text">+Y Edge</span>
+                                </div>
+
+                                <div className={`material-center-finder-arrow-label bottom ${!probeY ? 'inactive' : ''}`}>
+                                    <div className="material-center-finder-arrow-dot" />
+                                    <span className="material-center-finder-arrow-text">-Y Edge</span>
+                                </div>
+
+                                <div className={`material-center-finder-arrow-label left ${!probeX ? 'inactive' : ''}`}>
+                                    <span className="material-center-finder-arrow-text">-X Edge</span>
+                                    <div className="material-center-finder-arrow-dot" />
+                                </div>
+
+                                <div className={`material-center-finder-arrow-label right ${!probeX ? 'inactive' : ''}`}>
+                                    <div className="material-center-finder-arrow-dot" />
+                                    <span className="material-center-finder-arrow-text">+X Edge</span>
+                                </div>
                             </div>
 
-                            <div className="material-center-finder-material-block" />
-                            <div className="material-center-finder-target-ring" />
-                            <div className="material-center-finder-target-dot" />
-
-                            {/* Inward Animated Probe Arrows (Exact match to Edge & Corner finder) */}
-                            <div className={`material-inward-arrow top ${!probeY ? 'inactive' : ''}`}>
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <line x1="12" y1="5" x2="12" y2="19" />
-                                    <polyline points="19 12 12 19 5 12" />
-                                </svg>
-                            </div>
-                            <div className={`material-inward-arrow bottom ${!probeY ? 'inactive' : ''}`}>
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <line x1="12" y1="19" x2="12" y2="5" />
-                                    <polyline points="5 12 12 5 19 12" />
-                                </svg>
-                            </div>
-                            <div className={`material-inward-arrow left ${!probeX ? 'inactive' : ''}`}>
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <line x1="5" y1="12" x2="19" y2="12" />
-                                    <polyline points="12 5 19 12 12 19" />
-                                </svg>
-                            </div>
-                            <div className={`material-inward-arrow right ${!probeX ? 'inactive' : ''}`}>
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <line x1="19" y1="12" x2="5" y2="12" />
-                                    <polyline points="12 19 5 12 12 5" />
-                                </svg>
-                            </div>
-
-                            {/* Outer Labels */}
-                            <div className={`material-center-finder-arrow-label top ${!probeY ? 'inactive' : ''}`}>
-                                <div className="material-center-finder-arrow-dot" />
-                                <span className="material-center-finder-arrow-text">+Y Edge</span>
-                            </div>
-
-                            <div className={`material-center-finder-arrow-label bottom ${!probeY ? 'inactive' : ''}`}>
-                                <div className="material-center-finder-arrow-dot" />
-                                <span className="material-center-finder-arrow-text">-Y Edge</span>
-                            </div>
-
-                            <div className={`material-center-finder-arrow-label left ${!probeX ? 'inactive' : ''}`}>
-                                <span className="material-center-finder-arrow-text">-X Edge</span>
-                                <div className="material-center-finder-arrow-dot" />
-                            </div>
-
-                            <div className={`material-center-finder-arrow-label right ${!probeX ? 'inactive' : ''}`}>
-                                <div className="material-center-finder-arrow-dot" />
-                                <span className="material-center-finder-arrow-text">+X Edge</span>
+                            {/* Separate bottom-left card for Retract Distance & Safe Z */}
+                            <div className="material-center-finder-form-group material-center-finder-clearance-card">
+                                <div className="material-center-finder-clearance-grid">
+                                    <SettingInput label="Retract Distance" value={retractDist} setter={handleRetractDistChange} unit={lengthUnit} step={isImperial ? "0.01" : "0.1"} disabled={isRunning} />
+                                    <SettingInput label="Safe Z" value={safeZ} setter={handleSafeZChange} unit={lengthUnit} step={isImperial ? "0.05" : "0.5"} disabled={isRunning} />
+                                </div>
                             </div>
                         </div>
 
@@ -577,8 +587,6 @@ ${xProbeBlock}${yProbeBlock}
                                     <span>🔒</span>
                                     <span>Tip diameter is locked. Change in <strong>Probe Settings</strong> or <strong>Stylus Calibration</strong>.</span>
                                 </div>
-                                <SettingInput label="Retract Distance" value={retractDist} setter={handleRetractDistChange} unit={lengthUnit} step={isImperial ? "0.01" : "0.1"} disabled={isRunning} />
-                                <SettingInput label="Safe Z" value={safeZ} setter={handleSafeZChange} unit={lengthUnit} step={isImperial ? "0.05" : "0.5"} disabled={isRunning} />
                             </div>
                         </div>
                     </div>

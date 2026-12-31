@@ -613,111 +613,8 @@ G10 L20 P0 X0 Y0
                     </div>
 
                     <div className="bore-center-finder-body">
-                        <div className={`bore-center-finder-diagram mode-${probeMode}`}>
-                            <div className="bore-center-finder-diagram-line-h" />
-                            <div className="bore-center-finder-diagram-line-v" />
-
-                            {/* BORE DIAGRAM LAYER (Fades smoothly) */}
-                            <div className={`bore-center-diagram-layer bore-layer ${probeMode === 'bore' ? 'active' : 'inactive'}`}>
-                                <div className="bore-center-finder-bore-outer bore-mode">
-                                    <div className="bore-internal-arrow top">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                                            <polyline points="18 15 12 9 6 15"></polyline>
-                                        </svg>
-                                    </div>
-                                    <div className="bore-internal-arrow bottom">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                                            <polyline points="6 9 12 15 18 9"></polyline>
-                                        </svg>
-                                    </div>
-                                    <div className="bore-internal-arrow left">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                                            <polyline points="15 18 9 12 15 6"></polyline>
-                                        </svg>
-                                    </div>
-                                    <div className="bore-internal-arrow right">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                                            <polyline points="9 18 15 12 9 6"></polyline>
-                                        </svg>
-                                    </div>
-                                </div>
-                                <div className="bore-center-finder-target-ring" />
-                                <div className="bore-center-finder-target-center" />
-
-                                <div className="bore-center-finder-arrow-label top outward">
-                                    <div className="bore-center-finder-arrow-dot" />
-                                    <span className="bore-center-finder-arrow-text">+Y Wall</span>
-                                </div>
-
-                                <div className="bore-center-finder-arrow-label bottom outward">
-                                    <div className="bore-center-finder-arrow-dot" />
-                                    <span className="bore-center-finder-arrow-text">-Y Wall</span>
-                                </div>
-
-                                <div className="bore-center-finder-arrow-label left outward">
-                                    <span className="bore-center-finder-arrow-text">-X Wall</span>
-                                    <div className="bore-center-finder-arrow-dot" />
-                                </div>
-
-                                <div className="bore-center-finder-arrow-label right outward">
-                                    <div className="bore-center-finder-arrow-dot" />
-                                    <span className="bore-center-finder-arrow-text">+X Wall</span>
-                                </div>
-                            </div>
-
-                            {/* BOSS DIAGRAM LAYER (Fades smoothly) */}
-                            <div className={`bore-center-diagram-layer boss-layer ${probeMode === 'boss' ? 'active' : 'inactive'}`}>
-                                <div className="bore-center-finder-boss-cylinder" />
-
-                                {/* Outside Animated Inward Arrows for Boss Probing */}
-                                <div className="boss-outside-arrow bottom">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <line x1="12" y1="19" x2="12" y2="5" />
-                                        <polyline points="5 12 12 5 19 12" />
-                                    </svg>
-                                </div>
-                                <div className="boss-outside-arrow top">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <line x1="12" y1="5" x2="12" y2="19" />
-                                        <polyline points="19 12 12 19 5 12" />
-                                    </svg>
-                                </div>
-                                <div className="boss-outside-arrow left">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <line x1="5" y1="12" x2="19" y2="12" />
-                                        <polyline points="12 5 19 12 12 19" />
-                                    </svg>
-                                </div>
-                                <div className="boss-outside-arrow right">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <line x1="19" y1="12" x2="5" y2="12" />
-                                        <polyline points="12 19 5 12 12 5" />
-                                    </svg>
-                                </div>
-
-                                <div className="bore-center-finder-boss-start-point" title="Start probe in open air here (-Y front at probing depth)">
-                                    <span className="bore-center-finder-boss-start-dot" />
-                                    <span className="bore-center-finder-boss-start-text">Start (-Y Front)</span>
-                                </div>
-
-                                <div className="bore-center-finder-arrow-label bottom inward">
-                                    <span className="bore-center-finder-arrow-text">1. -Y Front</span>
-                                </div>
-
-                                <div className="bore-center-finder-arrow-label top inward">
-                                    <span className="bore-center-finder-arrow-text">2. +Y Back</span>
-                                </div>
-
-                                <div className="bore-center-finder-arrow-label left inward">
-                                    <span className="bore-center-finder-arrow-text">3. -X Left</span>
-                                </div>
-
-                                <div className="bore-center-finder-arrow-label right inward">
-                                    <span className="bore-center-finder-arrow-text">4. +X Right</span>
-                                </div>
-                            </div>
-
-                            {/* BOSS Z-LIFT BOTTOM BAR (Inside diagram panel at bottom) */}
+                        <div className="bore-center-finder-left-col">
+                            {/* BOSS Z-HOP CARD AT TOP OF LEFT COLUMN */}
                             {probeMode === 'boss' && (
                                 <div className="bore-center-boss-zlift-bar">
                                     <div className="bore-center-boss-zlift-main-row">
@@ -742,6 +639,124 @@ G10 L20 P0 X0 Y0
                                     </div>
                                 </div>
                             )}
+
+                            <div className={`bore-center-finder-diagram mode-${probeMode}`}>
+                                <div className="bore-center-finder-diagram-line-h" />
+                                <div className="bore-center-finder-diagram-line-v" />
+
+                                {/* BORE DIAGRAM LAYER (Fades smoothly) */}
+                                <div className={`bore-center-diagram-layer bore-layer ${probeMode === 'bore' ? 'active' : 'inactive'}`}>
+                                    <div className="bore-center-finder-bore-outer bore-mode">
+                                        <div className="bore-internal-arrow top">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                                                <polyline points="18 15 12 9 6 15"></polyline>
+                                            </svg>
+                                        </div>
+                                        <div className="bore-internal-arrow bottom">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                                                <polyline points="6 9 12 15 18 9"></polyline>
+                                            </svg>
+                                        </div>
+                                        <div className="bore-internal-arrow left">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                                                <polyline points="15 18 9 12 15 6"></polyline>
+                                            </svg>
+                                        </div>
+                                        <div className="bore-internal-arrow right">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                                                <polyline points="9 18 15 12 9 6"></polyline>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div className="bore-center-finder-target-ring" />
+                                    <div className="bore-center-finder-target-center" />
+
+                                    <div className="bore-center-finder-arrow-label top outward">
+                                        <div className="bore-center-finder-arrow-dot" />
+                                        <span className="bore-center-finder-arrow-text">+Y Wall</span>
+                                    </div>
+
+                                    <div className="bore-center-finder-arrow-label bottom outward">
+                                        <div className="bore-center-finder-arrow-dot" />
+                                        <span className="bore-center-finder-arrow-text">-Y Wall</span>
+                                    </div>
+
+                                    <div className="bore-center-finder-arrow-label left outward">
+                                        <span className="bore-center-finder-arrow-text">-X Wall</span>
+                                        <div className="bore-center-finder-arrow-dot" />
+                                    </div>
+
+                                    <div className="bore-center-finder-arrow-label right outward">
+                                        <div className="bore-center-finder-arrow-dot" />
+                                        <span className="bore-center-finder-arrow-text">+X Wall</span>
+                                    </div>
+                                </div>
+
+                                {/* BOSS DIAGRAM LAYER (Fades smoothly) */}
+                                <div className={`bore-center-diagram-layer boss-layer ${probeMode === 'boss' ? 'active' : 'inactive'}`}>
+                                    <div className="bore-center-finder-boss-cylinder" />
+
+                                    {/* Outside Animated Inward Arrows for Boss Probing */}
+                                    <div className="boss-outside-arrow bottom">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                            <line x1="12" y1="19" x2="12" y2="5" />
+                                            <polyline points="5 12 12 5 19 12" />
+                                        </svg>
+                                    </div>
+                                    <div className="boss-outside-arrow top">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                            <line x1="12" y1="5" x2="12" y2="19" />
+                                            <polyline points="19 12 12 19 5 12" />
+                                        </svg>
+                                    </div>
+                                    <div className="boss-outside-arrow left">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                            <line x1="5" y1="12" x2="19" y2="12" />
+                                            <polyline points="12 5 19 12 12 19" />
+                                        </svg>
+                                    </div>
+                                    <div className="boss-outside-arrow right">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                            <line x1="19" y1="12" x2="5" y2="12" />
+                                            <polyline points="12 19 5 12 12 5" />
+                                        </svg>
+                                    </div>
+
+                                    <div className="bore-center-finder-boss-start-point" title="Start probe in open air here (-Y front at probing depth)">
+                                        <span className="bore-center-finder-boss-start-dot" />
+                                        <span className="bore-center-finder-boss-start-text">Start (-Y Front)</span>
+                                    </div>
+
+                                    <div className="bore-center-finder-arrow-label bottom inward">
+                                        <span className="bore-center-finder-arrow-text">1. -Y Front</span>
+                                    </div>
+
+                                    <div className="bore-center-finder-arrow-label top inward">
+                                        <span className="bore-center-finder-arrow-text">2. +Y Back</span>
+                                    </div>
+
+                                    <div className="bore-center-finder-arrow-label left inward">
+                                        <span className="bore-center-finder-arrow-text">3. -X Left</span>
+                                    </div>
+
+                                    <div className="bore-center-finder-arrow-label right inward">
+                                        <span className="bore-center-finder-arrow-text">4. +X Right</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* PROBE BEHAVIOR CARD AT BOTTOM OF LEFT COLUMN (Both Bore & Boss) */}
+                            <div className="bore-center-finder-form-group bore-center-finder-behavior-card">
+                                <div className="bore-center-finder-form-group-label">Probe Behavior</div>
+                                <SettingInput
+                                    label="Retract Distance"
+                                    value={retractDist}
+                                    setter={handleRetractDistChange}
+                                    unit={lengthUnit}
+                                    step={isImperial ? "0.01" : "0.1"}
+                                    disabled={isRunning}
+                                />
+                            </div>
                         </div>
 
                         <div className="bore-center-finder-form-panel">
@@ -792,18 +807,6 @@ G10 L20 P0 X0 Y0
                                     setter={handleSlowFeedChange}
                                     unit={feedUnit}
                                     step={isImperial ? "0.1" : "1"}
-                                    disabled={isRunning}
-                                />
-                            </div>
-
-                            <div className="bore-center-finder-form-group">
-                                <div className="bore-center-finder-form-group-label">Probe Behavior</div>
-                                <SettingInput
-                                    label="Retract Distance"
-                                    value={retractDist}
-                                    setter={handleRetractDistChange}
-                                    unit={lengthUnit}
-                                    step={isImperial ? "0.01" : "0.1"}
                                     disabled={isRunning}
                                 />
                             </div>
