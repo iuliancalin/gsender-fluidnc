@@ -1,0 +1,12 @@
+declare module 'universal-logger';
+declare module 'universal-logger-browser';
+declare module 'gcode-parser';
+declare module 'memoize-one';
+declare module 'gamepad.js';
+declare module 'gcode-interpreter';
+// declare module '@tanstack/react-router';
+declare module 'chained-function';
+declare module 'ensure-array';
+declare module 'mousetrap';
+declare module 'react-transition-group';
+declare module 'file-saver';

@@ -1,0 +1,138 @@
+# FluidNC Demo Configuration File
+# Open this file in gSender -> Config -> FluidNC -> YAML Config -> "Open Local"
+
+board: 6 Pack Universal CNC Controller
+name: Demo 3-Axis FluidNC CNC
+meta: Sample FluidNC YAML configuration for offline testing in gSender
+
+stepping:
+  engine: I2S_STREAM
+  idle_ms: 255
+  pulse_us: 4
+  dir_delay_us: 1
+  disable_delay_us: 0
+
+axes:
+  shared_stepper_disable_pin: NO_PIN
+
+  x:
+    steps_per_mm: 800.000
+    max_rate_mm_per_min: 5000.000
+    acceleration_mm_per_sec2: 200.000
+    max_travel_mm: 600.000
+    soft_limits: true
+    homing:
+      cycle: 2
+      allow_single_axis: true
+      positive_direction: false
+      mpos_mm: 0.000
+      feed_mm_per_min: 100.000
+      seek_mm_per_min: 800.000
+      settle_ms: 500
+      seek_scaler: 1.100
+      feed_scaler: 1.100
+    motor0:
+      limit_neg_pin: gpio.33:low
+      limit_pos_pin: NO_PIN
+      limit_all_pin: NO_PIN
+      hard_limits: false
+      pulloff_mm: 2.000
+      standard_stepper:
+        step_pin: I2SO.2
+        direction_pin: I2SO.1
+        disable_pin: I2SO.0
+
+  y:
+    steps_per_mm: 800.000
+    max_rate_mm_per_min: 5000.000
+    acceleration_mm_per_sec2: 200.000
+    max_travel_mm: 600.000
+    soft_limits: true
+    homing:
+      cycle: 2
+      allow_single_axis: true
+      positive_direction: false
+      mpos_mm: 0.000
+      feed_mm_per_min: 100.000
+      seek_mm_per_min: 800.000
+      settle_ms: 500
+      seek_scaler: 1.100
+      feed_scaler: 1.100
+    motor0:
+      limit_neg_pin: gpio.32:low
+      limit_pos_pin: NO_PIN
+      limit_all_pin: NO_PIN
+      hard_limits: false
+      pulloff_mm: 2.000
+      standard_stepper:
+        step_pin: I2SO.5
+        direction_pin: I2SO.4
+        disable_pin: I2SO.7
+
+  z:
+    steps_per_mm: 800.000
+    max_rate_mm_per_min: 2000.000
+    acceleration_mm_per_sec2: 100.000
+    max_travel_mm: 150.000
+    soft_limits: true
+    homing:
+      cycle: 1
+      allow_single_axis: true
+      positive_direction: true
+      mpos_mm: 0.000
+      feed_mm_per_min: 100.000
+      seek_mm_per_min: 500.000
+      settle_ms: 500
+      seek_scaler: 1.100
+      feed_scaler: 1.100
+    motor0:
+      limit_neg_pin: NO_PIN
+      limit_pos_pin: gpio.35:low
+      limit_all_pin: NO_PIN
+      hard_limits: false
+      pulloff_mm: 2.000
+      standard_stepper:
+        step_pin: I2SO.10
+        direction_pin: I2SO.9
+        disable_pin: I2SO.8
+
+i2so:
+  bck_pin: gpio.22
+  data_pin: gpio.21
+  ws_pin: gpio.17
+
+spi:
+  miso_pin: gpio.19
+  mosi_pin: gpio.23
+  sck_pin: gpio.18
+
+sdcard:
+  cs_pin: gpio.5
+  card_detect_pin: NO_PIN
+
+probe:
+  pin: gpio.34:low
+  toolsetter_pin: NO_PIN
+  check_mode_start: true
+
+coolant:
+  flood_pin: gpio.25
+  mist_pin: gpio.26
+  delay_ms: 0
+
+PWM:
+  pwm_hz: 5000
+  output_pin: gpio.14
+  enable_pin: gpio.13
+  direction_pin: NO_PIN
+  disable_with_s0: false
+  s0_with_disable: true
+  spinup_ms: 1000
+  spindown_ms: 1000
+  tool_num: 0
+  speed_map: 0=0.000% 24000=100.000%
+
+start:
+  must_home: true
+  deactivate_parking: false
+  check_limits: true

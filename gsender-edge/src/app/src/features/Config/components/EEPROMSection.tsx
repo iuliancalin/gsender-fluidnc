@@ -1,0 +1,85 @@
+import {
+    type gSenderEEEPROMSettings,
+    gSenderEEPROMSetting,
+    gSenderEEPROMSettingSection,
+} from 'app/features/Config/assets/SettingsMenu.ts';
+import { EEPROMNotConnectedWarning } from 'app/features/Config/components/EEPROMNotConnectedWarning.tsx';
+import { EEPROMSettingRow } from 'app/features/Config/components/EEPROMSettingRow.tsx';
+import { getDatatypeInput } from 'app/features/Config/utils/EEPROM.ts';
+import { useSettings } from 'app/features/Config/utils/SettingsContext.tsx';
+import controller from 'app/lib/controller.ts';
+import { i18n } from 'app/i18n';
+import { toast } from 'app/lib/toaster';
+import type { RootState } from 'app/store/redux';
+import get from 'lodash/get';
+import { BiReset } from 'react-icons/bi';
+import { useSelector } from 'react-redux';
+
+export function isEEPROMSettingsSection(s: gSenderEEEPROMSettings): boolean {
+    return 'label' in s && 'eeprom' in s;
+}
+
+export interface EEPROMSectionProps {
+    label: string;
+    settings?: gSenderEEEPROMSettings;
+}
+
+export function EEPROMSection({
+    settings = [],
+}: EEPROMSectionProps): JSX.Element {
+    const { EEPROM, setSettingsAreDirty, setEEPROM, searchTerm } =
+        useSettings();
+    const connected = useSelector(
+        (state: RootState) => state.connection.isConnected,
+    );
+
+    if (!connected) {
+        return <EEPROMNotConnectedWarning />;
+    }
+
+    const handleSettingsChange = (index) => (value) => {
+        setSettingsAreDirty(true);
+        setEEPROM((prev) => {
+            const updated = [...prev];
+            updated[index].value = value;
+            updated[index].dirty = true;
+            return updated;
+        });
+    };
+
+    function handleSingleSettingReset(setting, value) {
+        setEEPROM((prev) => {
+            const updated = [...prev];
+            const idx = updated.findIndex((e) => e.setting === setting);
+            if (idx !== -1) {
+                updated[idx] = { ...updated[idx], dirty: false, value };
+            }
+            return updated;
+        });
+        controller.command('gcode', [`${setting}=${value}`, '$$']);
+        toast.success(i18n.t('config:row.restored', { setting, value }), {
+            position: 'bottom-right',
+        });
+    }
+
+    return (
+        <>
+            {settings.map((e, index) => (
+                <div
+                    key={`${e.label}-${index}`}
+                    className="w-[95%] m-auto border border-solid border-gray-100 p-4 rounded flex flex-col mt-2"
+                >
+                    {settings.length > 1 && <legend>{e.label}</legend>}
+                    {e.eeprom.map((eKey, index) => (
+                        <EEPROMSettingRow
+                            eID={eKey.eId}
+                            key={`${eKey.eId}-${index}`}
+                            changeHandler={handleSettingsChange}
+                            resetHandler={handleSingleSettingReset}
+                        />
+                    ))}
+                </div>
+            ))}
+        </>
+    );
+}
