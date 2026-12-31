@@ -614,32 +614,6 @@ G10 L20 P0 X0 Y0
 
                     <div className="bore-center-finder-body">
                         <div className="bore-center-finder-left-col">
-                            {/* BOSS Z-HOP CARD AT TOP OF LEFT COLUMN */}
-                            {probeMode === 'boss' && (
-                                <div className="bore-center-boss-zlift-bar">
-                                    <div className="bore-center-boss-zlift-main-row">
-                                        <span className="bore-center-boss-zlift-label">🦘 Z-Hop Clearance Height:</span>
-                                        <div className="bore-center-boss-zlift-input-group">
-                                            <input
-                                                type="number"
-                                                value={zLiftHeight}
-                                                onChange={(e) => setZLiftHeight(e.target.value === '' ? '' : Number(e.target.value))}
-                                                disabled={isRunning}
-                                                step={isImperial ? "0.05" : "1"}
-                                                className="bore-center-boss-zlift-input"
-                                            />
-                                            <span className="bore-center-boss-zlift-unit">{lengthUnit}</span>
-                                        </div>
-                                    </div>
-                                    <div className="bore-center-boss-zlift-note active">
-                                        <span className="bore-center-boss-zlift-note-icon">ℹ️</span>
-                                        <span>
-                                            Height probe will lift above current Z depth to safely hop over the boss during probing.
-                                        </span>
-                                    </div>
-                                </div>
-                            )}
-
                             <div className={`bore-center-finder-diagram mode-${probeMode}`}>
                                 <div className="bore-center-finder-diagram-line-h" />
                                 <div className="bore-center-finder-diagram-line-v" />
@@ -745,17 +719,35 @@ G10 L20 P0 X0 Y0
                                 </div>
                             </div>
 
-                            {/* PROBE BEHAVIOR CARD AT BOTTOM OF LEFT COLUMN (Both Bore & Boss) */}
+                            {/* BOTTOM-LEFT COMBINED CARD: Retract Distance & Z-Hop side-by-side + green note underneath */}
                             <div className="bore-center-finder-form-group bore-center-finder-behavior-card">
-                                <div className="bore-center-finder-form-group-label">Probe Behavior</div>
-                                <SettingInput
-                                    label="Retract Distance"
-                                    value={retractDist}
-                                    setter={handleRetractDistChange}
-                                    unit={lengthUnit}
-                                    step={isImperial ? "0.01" : "0.1"}
-                                    disabled={isRunning}
-                                />
+                                <div className="bore-center-finder-behavior-grid">
+                                    <SettingInput
+                                        label="Retract Distance"
+                                        value={retractDist}
+                                        setter={handleRetractDistChange}
+                                        unit={lengthUnit}
+                                        step={isImperial ? "0.01" : "0.1"}
+                                        disabled={isRunning}
+                                    />
+                                    <SettingInput
+                                        label="🦘 Z-Hop Clearance"
+                                        value={zLiftHeight}
+                                        setter={setZLiftHeight}
+                                        unit={lengthUnit}
+                                        step={isImperial ? "0.05" : "1"}
+                                        disabled={isRunning || probeMode !== 'boss'}
+                                        title={probeMode !== 'boss' ? 'Z-Hop is only used in Boss (Outside) mode' : undefined}
+                                    />
+                                </div>
+                                <div className={`bore-center-boss-zlift-note ${probeMode === 'boss' ? 'active' : 'inactive'}`}>
+                                    <span className="bore-center-boss-zlift-note-icon">ℹ️</span>
+                                    <span>
+                                        {probeMode === 'boss'
+                                            ? 'Height probe will lift above current Z depth to safely hop over the boss during probing.'
+                                            : 'Z-Hop clearance is only used in Boss (Outside) mode. Bore probes stay inside the hole.'}
+                                    </span>
+                                </div>
                             </div>
                         </div>
 

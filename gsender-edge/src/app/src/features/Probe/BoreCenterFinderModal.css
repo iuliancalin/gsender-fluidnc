@@ -195,16 +195,25 @@
   justify-content: center;
   align-items: center;
   position: relative;
-  min-height: 290px;
-  overflow: hidden;
-}
-
-.bore-center-finder-diagram.mode-boss {
   min-height: 332px;
+  overflow: hidden;
 }
 
 .bore-center-finder-behavior-card {
   flex: 0 0 auto;
+}
+
+.bore-center-finder-behavior-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bore-center-boss-zlift-note.inactive {
+  opacity: 0.45;
+  border-color: rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.4);
+  color: #94a3b8;
 }
 
 .bore-center-finder-diagram-line-h,
